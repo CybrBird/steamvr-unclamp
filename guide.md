@@ -307,12 +307,9 @@ Otherwise, you'll need to download your desired version manually. To begin, find
 To download older versions of SteamVR, we'll be using the **Steam Console** and its **download_depot** command.
 
 ## Accessing the Steam Console
-1. Right-click your Steam shortcut (either on your Desktop or in your Start Menu folder)
-2. Click **Properties**
-3. At the end of the **Target** text box, add **-console**
-4. Fully shut down Steam (**right-click Steam in your taskbar -> Exit Steam**)
-5. Launch Steam by double-clicking the shortcut you just modified
-6. You should now have an additional tab named **CONSOLE** at the top of the Steam window. Click this tab to open the Steam Console
+1. Press **win+r** to open the **Run** dialog
+2. Paste **steam://open/console** in the **Open** text box, then click **OK**
+3. You should now have an additional tab named **CONSOLE** at the top of the Steam window. Click this tab to open the Steam Console
 
 ## download_depot
 The syntax of the download_depot command is as follows:
