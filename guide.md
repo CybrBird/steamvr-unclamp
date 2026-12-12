@@ -16,6 +16,8 @@ Those of you using OLED headsets with SteamVR might've noticed that black pixels
 
 This guide details a few ways to disable the black clamp, and restore some removed debug commands.
 
+This is primarily written for Windows, but is partially applicable to Linux as well.
+
 
 
 # Background
@@ -70,7 +72,7 @@ Consequently, using a black clamp comes with notable trade-offs. It prevents (or
 
 In some older versions of SteamVR, such as 1.5.6, a button existed in the Debug Commands window labeled **black_clamp_toggle**. This allowed you to enable/disable SteamVR's black clamp at will, so you could decide for yourself whether you wanted it enabled.
 
-In 1.5.7, however, black_clamp_toggle (and many other debug commands) were removed, and (as of SteamVR 2.19.5) were never re-added. The black clamp is forced on, and there's no official way to disable it.
+In 1.5.7, however, black_clamp_toggle (and many other debug commands) were removed, and (as of SteamVR 2.19.7) were never re-added. The black clamp is forced on, and there's no official way to disable it.
 
 This guide will detail a few methods to disable the black clamp, and restore these removed debug commands, in modern versions of SteamVR.
 
@@ -173,6 +175,11 @@ First, you'll need to decide which method you'd like to use. Both of these metho
 
 These methods are **not** mutually exclusive. If you want the black clamp permanently disabled, AND you'd like to access the new debug commands, just perform both methods. Do note, however, that the black_clamp_toggle command won't do anything.
 
+### Method 2L - Restore removed debug commands (Linux) 
+* This method is identical to Method 2, but is intended for the Linux build of SteamVR.
+* I haven't tested this (as I don't currently have a Linux machine), but it should work the same.
+* The file to modify is named "vrcompositor" (no .exe at the end).
+
 ## Finding your SteamVR version
 Next, find your SteamVR version. This is displayed at the top of the SteamVR window, above the icons for your headset/controllers.
 
@@ -185,7 +192,7 @@ If your version of SteamVR isn't listed here, you'll need to download a version 
 Once you have your offset(s), you'll use them to modify vrcompositor.exe.
 You can either do this manually with a hex editor, or use a script.
 
-### Using the script
+### Using the script (Windows only)
 Download [unclamp.cmd](unclamp.cmd) and [Set-Bytes.ps1](Set-Bytes.ps1) and place them in the same directory. Double-click unclamp.cmd to run it. The script will ask you for your the location of your SteamVR folder, which method(s) you'd like to apply, and what the offsets are for each method you've selected.
 
 Here's a screenshot of the script in action:
@@ -232,6 +239,21 @@ I'll be using [Visual Studio Code](https://code.visualstudio.com/download) and i
 3. Replace each of the next <ins>six</ins> bytes with **90**. Make sure you are overwriting the bytes, not inserting new ones (in vscode, you'll need to press the **insert** key to switch to overwrite mode)
 
 	![](images/bytesmod2.png)
+
+4. Save the file (in vscode, use **File -> Save**)
+
+### Applying Method 2L (Restore removed debug commands (Linux))
+1. Go to your **Method 2L** offset (in vscode, press **ctrl+g**, type **0x**, paste your offset, then press the **enter** key)
+
+	![](images/goto2l.png)
+
+2. Your text cursor should jump to the specified offset. The next two bytes (starting where your cursor is) should be **0F 85**.
+
+	![](images/bytes2l.png)
+
+3. Replace the next <ins>two</ins> bytes with **48 E9**. Make sure you are overwriting the bytes, not inserting new ones (in vscode, you'll need to press the **insert** key to switch to overwrite mode)
+
+	![](images/bytesmod2l.png)
 
 4. Save the file (in vscode, use **File -> Save**)
 
