@@ -350,6 +350,8 @@ There are **three** relevant depots for downloading a copy of SteamVR on Windows
 
 You'll need to download all three of these.
 
+For Linux, swap out **250821** (OpenVR Win32) for **250823** (OpenVR Linux).
+
 ### target manifestid
 This is essentially the "version" of the depot you are downloading. It's dependent on both the depot you are downloading, and the version of SteamVR you are attempting to download.
 
@@ -386,7 +388,7 @@ For example, to download SteamVR 2.18.4, you'd run the following commands:
 
 If you encounter an error when attempting to download, try fully shutting down Steam, restarting it, and running the command again.
 
-When a depot finishes downloading, the console will print a message telling you where to find the downloaded files. For SteamVR, this will be **Steam\steamapps\content\app_250820\\**.
+When a depot finishes downloading, the console will print a message telling you where to find the downloaded files. For SteamVR, this should be **Steam\steamapps\content\app_250820\\**.
 
 ## Replacing your current installation
 The last step is to replace your current SteamVR installation folder.
